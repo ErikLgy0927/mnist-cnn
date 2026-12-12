@@ -1,0 +1,11 @@
+# The matching PyTorch CPU packages are installed by setup_cpu.cmd.
+numpy==1.26.4
+matplotlib==3.10.3
+scikit-learn==1.6.1
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.29.5
+jupyterlab==4.4.10
+ipywidgets==8.1.7
+Pillow==13.0.0
+nbconvert==7.17.2
