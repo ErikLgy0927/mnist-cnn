@@ -24,30 +24,6 @@
 
 第4节会重新训练两个学习率配置，各5轮。只演示软件时直接启动应用，不必点击“全部运行”。
 
-## Notebook 答辩与复现
-
-第1～3节是环境、数据与模型，第4～6节是成员整合后的训练、评估与错例分析。第7.1～7.5节说明软件模块、函数与事件，第7.6节用一个代码单元格生成数字7并预测，第7.7节提供桌面程序启动按钮。第8节包括结论、不足与改进、成员分工、参考资料和AI使用说明。
-
-Notebook 的“全部运行”只生成启动按钮，不自动打开桌面窗口。HTML只能阅读，不能执行按钮。桌面按钮需要项目中的 `app.py`、`predict.py` 和模型，不是单独一个 ipynb 就能启动。Tkinter桌面演示面向有图形桌面的Windows电脑。
-
-从项目目录终端完整重跑：
-
-```powershell
-.\.venv\Scripts\python.exe .\train.py
-```
-
-`train.py` 从 `experiment.py` 生成并执行 Notebook，更新 Notebook、HTML、权重和评估文件。它会覆盖已有输出；重跑前先保存修改过的 Notebook。修改报告时应同步维护 `experiment.py`，避免以后重建恢复旧内容。
-
-当前保存结果：验证集选中学习率0.001的第4轮，验证准确率98.13%；测试集正确9868/10000，准确率98.68%，宏平均F1为0.9867。复现时如实记录当次输出，不用手工改成参考数值。
-
-## 分享压缩包应包含哪些文件
-
-保留 `MNIST_CNN.ipynb`、`experiment.py`、`train.py`、`app.py`、`predict.py`、三个 `.cmd`、`requirements.txt`、本文与复现教程、`.vscode/settings.json` 和 `MNIST_CNN.code-workspace`。同时保留完整的 `outputs/` 与 `data/`，即可提供现成模型、报告、样图和离线数据。
-
-不要把 `.venv`、`.review`、`.environment-check`、`.run`、`__pycache__`、`.ipynb_checkpoints` 打入分享包。当前这台电脑的 `.venv` 是指向D盘的目录链接，不可作为别人的Python环境。打包时只选择要分享的文件和目录，不要直接把包含该链接的整个文件夹全部压缩，也不要在删除链接时误删D盘环境。接收者应通过 `setup_cpu.cmd` 在自己电脑新建环境。
-
-`.gitignore` 只影响 Git，不会自动替压缩软件排除目录。
-
 ## 命令行预测
 
 ```powershell
